@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzApp - Gestion Financiera Inteligente</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Vista de Login/Registro -->
+        <div id="auth-view" class="view active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1 class="app-title">FinanzApp</h1>
+                    <p class="app-subtitle">Gestion financiera con inteligencia artificial</p>
+
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">Iniciar Sesion</button>
+                        <button class="tab-btn" data-tab="register">Registrarse</button>
+                    </div>
+
+                    <!-- Formulario de Login -->
+                    <form id="login-form" class="auth-form active">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" required autocomplete="current-password">
+                        </div>
+                        <div class="form-group remember-me">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="login-remember">
+                                <span>Recordarme</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+
+                    <!-- Formulario de Registro -->
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre</label>
+                            <input type="text" id="register-name" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña</label>
+                            <input type="password" id="register-password" required autocomplete="new-password">
+                            <div id="password-strength" class="password-strength" style="display: none;"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password-confirm">Confirmar Contraseña</label>
+                            <input type="password" id="register-password-confirm" required autocomplete="new-password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                    </form>
+
+                    <div id="auth-error" class="error-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista Principal (Dashboard) -->
+        <div id="dashboard-view" class="view">
+            <!-- Navigation -->
+            <nav class="navbar">
+                <div class="nav-brand">Finanzas App</div>
+                <div class="nav-menu">
+                    <button class="nav-item active" data-page="dashboard">Dashboard</button>
+                    <button class="nav-item" data-page="gastos">Gastos</button>
+                    <button class="nav-item" data-page="tarjetas">Tarjetas</button>
+                    <button class="nav-item" data-page="ahorro">Ahorro</button>
+                    <button class="nav-item" data-page="credito">Crédito</button>
+                    <button class="nav-item" data-page="ia">IA Predictiva</button>
+                    <button class="nav-item" data-page="perfil">Perfil</button>
+                </div>
+                <div class="nav-user">
+                    <span class="user-greeting">Hola, <span id="user-name">Usuario</span></span>
+                    <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+                </div>
+            </nav>
+
+            <!-- Contenedor de Paginas -->
+            <div class="container">
+                <!-- Pagina: Dashboard -->
+                <div id="page-dashboard" class="page active">
+                    <h2>Dashboard Financiero</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Gastos del Mes</h3>
+                            <p class="stat-value" id="stat-gastos-mes">$0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Gastos Fijos</h3>
+                            <p class="stat-value" id="stat-gastos-fijos">$0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Gastos Variables</h3>
+                            <p class="stat-value" id="stat-gastos-variables">$0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Ahorro Total</h3>
+                            <p class="stat-value" id="stat-ahorro-total">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Distribucion de Gastos</h3>
+                            <canvas id="chart-gastos-categoria"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Tendencia Mensual</h3>
+                            <canvas id="chart-tendencia-mensual"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Alertas Financieras</h3>
+                        <div id="alertas-container"></div>
+                    </div>
+                </div>
+
+                <!-- Pagina: Gastos -->
+                <div id="page-gastos" class="page">
+                    <h2>Gestion de Gastos</h2>
+                    
+                    <button class="btn btn-primary" id="btn-nuevo-gasto">Nuevo Gasto</button>
+
+                    <div class="filters">
+                        <select id="filter-tipo-gasto">
+                            <option value="">Todos los tipos</option>
+                            <option value="fijo">Fijos</option>
+                            <option value="variable">Variables</option>
+                        </select>
+                        <select id="filter-categoria-gasto">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </div>
+
+                    <div id="gastos-list" class="data-list"></div>
+                </div>
+
+                <!-- Pagina: Tarjetas -->
+                <div id="page-tarjetas" class="page">
+                    <h2>Tarjetas de Credito</h2>
+                    
+                    <button class="btn btn-primary" id="btn-nueva-tarjeta">Nueva Tarjeta</button>
+                    
+                    <div id="tarjetas-list" class="cards-grid"></div>
+                </div>
+
+                <!-- Pagina: Ahorro -->
+                <div id="page-ahorro" class="page">
+                    <h2>Metas y Planes de Ahorro</h2>
+                    
+                    <div class="ahorro-tabs">
+                        <button class="tab-btn active" data-tab="metas">Metas de Ahorro</button>
+                        <button class="tab-btn" data-tab="planes">Planes de Ahorro</button>
+                    </div>
+
+                    <div id="metas-section" class="ahorro-section active">
+                        <button class="btn btn-primary" id="btn-nueva-meta">Nueva Meta</button>
+                        <div class="filters">
+                            <select id="filter-tipo-meta">
+                                <option value="">Todos los plazos</option>
+                                <option value="corto">Corto Plazo (0-6 meses)</option>
+                                <option value="mediano">Mediano Plazo (6-24 meses)</option>
+                                <option value="largo">Largo Plazo (24+ meses)</option>
+                            </select>
+                        </div>
+                        <div id="metas-list" class="data-list"></div>
+                    </div>
+
+                    <div id="planes-section" class="ahorro-section">
+                        <button class="btn btn-primary" id="btn-nuevo-plan">Nuevo Plan</button>
+                        <div id="planes-list" class="data-list"></div>
+                    </div>
+                </div>
+
+                <!-- Pagina: Credito -->
+                <div id="page-credito" class="page">
+                    <h2>Mejora de Crédito Bancario</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Score Actual</h3>
+                            <p class="stat-value" id="score-actual">---</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Utilizacion Promedio</h3>
+                            <p class="stat-value" id="utilizacion-promedio">---%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Pagos Programados</h3>
+                            <p class="stat-value" id="total-pagos-programados">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Alertas Activas</h3>
+                            <p class="stat-value" id="total-alertas">0</p>
+                        </div>
+                    </div>
+
+                    <div class="credit-actions" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+                        <button class="btn btn-primary" id="btn-registrar-score">Registrar Score</button>
+                        <button class="btn btn-primary" id="btn-programar-pago-credito">Programar Pago</button>
+                        <button class="btn btn-primary" id="btn-nueva-meta-credito">Nueva Meta</button>
+                        <button class="btn btn-primary" id="btn-calcular-impacto">Calcular Impacto</button>
+                        <button class="btn btn-primary" id="btn-registrar-consulta">Registrar Consulta</button>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Evolucion del Score</h3>
+                            <canvas id="chart-score-historial"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Factores de Credito</h3>
+                            <canvas id="chart-factores"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Recomendaciones IA</h3>
+                        <button class="btn btn-secondary btn-sm" id="btn-refrescar-recomendaciones" style="margin-bottom: 16px;">Actualizar</button>
+                        <div id="recomendaciones-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Alertas de Credito</h3>
+                        <div id="alertas-credito-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Pagos Programados</h3>
+                        <div id="pagos-programados-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Metas de Credito</h3>
+                        <div id="metas-credito-list"></div>
+                    </div>
+
+                    <div class="section">
+                        <h3>Factores que Afectan tu Credito</h3>
+                        <div id="factores-list"></div>
+                    </div>
+                </div>
+
+                <!-- Pagina: IA Predictiva -->
+                <div id="page-ia" class="page">
+                    <h2>Inteligencia Artificial Predictiva</h2>
+                    
+                    <div class="ia-actions">
+                        <button class="btn btn-primary" id="btn-predecir-gastos">Predecir Gastos Futuros</button>
+                        <button class="btn btn-primary" id="btn-detectar-anomalias">Detectar Anomalias</button>
+                        <button class="btn btn-primary" id="btn-sugerir-ahorro">Sugerir Metas de Ahorro</button>
+                        <button class="btn btn-primary" id="btn-predecir-tarjetas">Predecir Saldos de Tarjetas</button>
+                        <button class="btn btn-primary" id="btn-analizar-tendencias">Analizar Tendencias</button>
+                    </div>
+
+                    <div id="ia-results" class="ia-results"></div>
+                </div>
+
+                <!-- Pagina: Perfil -->
+                <div id="page-perfil" class="page">
+                    <h2>Mi Perfil</h2>
+                    
+                    <div class="profile-section">
+                        <div class="profile-card">
+                            <h3>Informacion Personal</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="profile-name">Nombre</label>
+                                    <input type="text" id="profile-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email">Email</label>
+                                    <input type="email" id="profile-email" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Actualizar Perfil</button>
+                            </form>
+                        </div>
+
+                        <div class="profile-card">
+                            <h3>Cambiar Contraseña</h3>
+                            <form id="change-password-form">
+                                <div class="form-group">
+                                    <label for="current-password">Contrasena Actual</label>
+                                    <input type="password" id="current-password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-password">Nueva Contrasena</label>
+                                    <input type="password" id="new-password" required>
+                                    <div id="new-password-strength" class="password-strength" style="display: none;"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-new-password">Confirmar Nueva Contrasena</label>
+                                    <input type="password" id="confirm-new-password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Cambiar Contrasena</button>
+                            </form>
+                        </div>
+
+                        <div class="profile-card danger-zone">
+                            <h3>Zona de Peligro</h3>
+                            <p>Eliminar tu cuenta es una accion permanente y no se puede deshacer.</p>
+                            <button id="delete-account-btn" class="btn btn-danger">Eliminar Cuenta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para formularios -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/gastos.js"></script>
+    <script src="js/tarjetas.js"></script>
+    <script src="js/ahorro.js"></script>
+    <script src="js/credito.js"></script>
+    <script src="js/ia.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

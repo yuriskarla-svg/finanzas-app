@@ -1,0 +1,19 @@
+# PRUEBA DE REGISTRO EXITOSA
+
+## Comando ejecutado:
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Test User","email":"newuser@test.com","password":"test123456"}'
+
+## Respuesta recibida:
+{
+  "message": "Usuario registrado exitosamente",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2MTYyMjYwMSwiZXhwIjoxNzYyMjI3NDAxfQ.3LGirC0l5BhKb18S9c2tibAGo6bFM4arupPBaVvX6j4",
+  "user": {
+    "id": 1,
+    "nombre": "Test User",
+    "email": "newuser@test.com"
+  }
+}
+
+## Resultado: EXITOSO
